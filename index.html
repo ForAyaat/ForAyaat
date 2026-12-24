@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For AYA</title>
+<meta name="claude:search" content="A vertical black page that plays a short animated video: a sealed envelope opens, a letter turns into particles, and a dotted red rose blooms with soft music. It ends with the words 'made by Bahaa, for AYA'. Tap to play and tap again to replay.">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+video{height:100%;max-width:100%;aspect-ratio:716/1274;object-fit:contain;background:#000}
+#tap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#ffd6e0;font:italic 22px Georgia,serif;letter-spacing:.08em;background:rgba(0,0,0,.55);cursor:pointer}
+#tap.hide{display:none}
+</style>
+</head>
+<body>
+<div id="wrap"><video id="v" src="rose.mp4" playsinline preload="auto"></video></div>
+<div id="tap">tap to play</div>
+<script>
+const v=document.getElementById('v'),t=document.getElementById('tap');
+function go(){t.classList.add('hide');v.currentTime=0;v.play().catch(()=>t.classList.remove('hide'))}
+t.addEventListener('click',go);
+v.addEventListener('click',()=>{if(v.ended)go()});
+v.addEventListener('ended',()=>{t.textContent='tap to replay';t.classList.remove('hide')});
+</script>
+</body>
+</html>
